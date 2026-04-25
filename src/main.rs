@@ -1,4 +1,5 @@
 mod hash;
+mod heuristics;
 mod report;
 mod signatures;
 
