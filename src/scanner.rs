@@ -1,5 +1,5 @@
 use super::hash::hash_file;
-use super::heuristics::{check_binary_strings, check_script_content};
+use super::heuristics::{check_binary_strings, check_script_content, is_script};
 use super::report::{Detection, DetectionType, ScanReport, Severity};
 use super::signatures::SignatureDb;
 use std::io;
@@ -52,7 +52,8 @@ pub fn scan(root: &Path, db: &SignatureDb) -> io::Result<ScanReport> {
             }
         }
 
-        // Inline string scan using signature DB patterns
+        // Inline string scan using signature DB patterns (skip scripts — already handled above)
+        if !is_script(path) {
         if let Ok(content) = std::fs::read_to_string(path) {
             for sig in &db.string_sigs {
                 if content.contains(&sig.pattern) {
@@ -67,6 +68,7 @@ pub fn scan(root: &Path, db: &SignatureDb) -> io::Result<ScanReport> {
                     });
                 }
             }
+        }
         }
     }
 

@@ -28,6 +28,13 @@ pub fn is_high_entropy(data: &[u8]) -> bool {
     shannon_entropy(data) > 7.2
 }
 
+pub fn is_script(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .map(|e| SCRIPT_EXTENSIONS.contains(&e.to_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
 pub fn check_script_content(path: &Path) -> io::Result<Vec<Detection>> {
     let ext = path
         .extension()
