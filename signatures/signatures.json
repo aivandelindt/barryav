@@ -1,0 +1,96 @@
+{
+  "hashes": [
+    {
+      "hash": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "name": "EICAR-Test-File",
+      "severity": "high",
+      "description": "Standard antivirus test file"
+    }
+  ],
+  "strings": [
+    {
+      "pattern": "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR",
+      "name": "EICAR-String",
+      "severity": "high",
+      "description": "EICAR test string"
+    },
+    {
+      "pattern": "cmd.exe /c del",
+      "name": "Self-Delete-Cmd",
+      "severity": "medium",
+      "description": "Self-deletion via cmd.exe"
+    },
+    {
+      "pattern": "powershell -enc",
+      "name": "PS-Encoded-Command",
+      "severity": "medium",
+      "description": "Encoded PowerShell execution"
+    },
+    {
+      "pattern": "powershell -nop -w hidden",
+      "name": "PS-Hidden-Window",
+      "severity": "high",
+      "description": "Hidden PowerShell window — common dropper pattern"
+    },
+    {
+      "pattern": "wget http",
+      "name": "Wget-HTTP-Download",
+      "severity": "low",
+      "description": "HTTP download via wget"
+    },
+    {
+      "pattern": "curl -s http",
+      "name": "Silent-Curl-Download",
+      "severity": "low",
+      "description": "Silent HTTP download via curl"
+    },
+    {
+      "pattern": "base64 -d |",
+      "name": "Base64-Decode-Pipe",
+      "severity": "medium",
+      "description": "Base64 decode piped to shell"
+    },
+    {
+      "pattern": "/dev/tcp/",
+      "name": "Bash-TCP-Shell",
+      "severity": "high",
+      "description": "Bash reverse shell via /dev/tcp"
+    },
+    {
+      "pattern": "nc -e /bin/sh",
+      "name": "Netcat-Shell",
+      "severity": "high",
+      "description": "Netcat bind/reverse shell"
+    },
+    {
+      "pattern": "chmod +s",
+      "name": "Setuid-Bit",
+      "severity": "high",
+      "description": "Setting setuid bit — privilege escalation"
+    },
+    {
+      "pattern": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "name": "Registry-Autorun",
+      "severity": "high",
+      "description": "Windows autorun registry key"
+    },
+    {
+      "pattern": "VirtualAlloc",
+      "name": "VirtualAlloc",
+      "severity": "medium",
+      "description": "Windows memory allocation — shellcode injection vector"
+    },
+    {
+      "pattern": "CreateRemoteThread",
+      "name": "CreateRemoteThread",
+      "severity": "high",
+      "description": "Windows remote thread injection"
+    },
+    {
+      "pattern": "WriteProcessMemory",
+      "name": "WriteProcessMemory",
+      "severity": "high",
+      "description": "Windows process memory write — common injector"
+    }
+  ]
+}
